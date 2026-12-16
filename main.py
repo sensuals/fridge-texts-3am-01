@@ -19,6 +19,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1 to 160 characters.
+    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
